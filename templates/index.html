@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Home Page Flask</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; text-align: center; padding: 50px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: inline-block; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 10px 0; color: #333; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Bem-vindo ao Sistema!</h1>
+        <p>Estes dados estão vindo do Python:</p>
+        <ul id="lista-alunos">
+            <!-- Os nomes vão aparecer aqui -->
+        </ul>
+    </div>
+
+    <script>
+        // Pequeno script para buscar dados da nossa própria API
+        fetch('/api/alunos')
+            .then(response => response.json())
+            .then(dados => {
+                const lista = document.getElementById('lista-alunos');
+                dados.forEach(aluno => {
+                    let item = document.createElement('li');
+                    item.textContent = `ID: ${aluno.id} - Nome: ${aluno.nome}`;
+                    lista.appendChild(item);
+                });
+            });
+    </script>
+</body>
+</html>
