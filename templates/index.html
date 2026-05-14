@@ -1,36 +1,169 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <title>Minha Home Page Flask</title>
-    <style>
-        body { font-family: sans-serif; background: #f4f4f9; text-align: center; padding: 50px; }
-        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: inline-block; }
-        ul { list-style: none; padding: 0; }
-        li { margin: 10px 0; color: #333; font-weight: bold; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Interface</title>
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/shorthandcss@1.1.1/dist/shorthand.min.css" />
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Muli:200,300,400,500,600,700,800&display=swap" />
 </head>
-<body>
-    <div class="card">
-        <h1>Bem-vindo ao Sistema!</h1>
-        <p>Estes dados estão vindo do Python:</p>
-        <ul id="lista-alunos">
-            <!-- Os nomes vão aparecer aqui -->
-        </ul>
+<style>
+    .search_bar{
+        width: 50vw;
+        padding: 2%;
+    }
+
+</style>
+
+<body class="bg-black muli white">
+
+    <!-- NAVBAR -->
+    <nav class="flex justify-between items-center p-5 bg-black">
+
+        <h2 class="indigo-lightest">Tytan NAS</h2>
+
+        <button id="openDrawer"
+            class="button bg-indigo-lightest-10 white">
+            Menu
+        </button>
+
+    </nav>
+
+    <!-- CONTEÚDO -->
+    <section class="flex flex-column items-center justify-center min-h-70vh px-5">
+
+        <h1 class="fs-l3 fw-800 mb-8 text-center">
+            Pesquise algo
+        </h1>
+
+        <!-- PESQUISA -->
+        <form method="GET">
+            <div class="flex w-100pc md-w-100pc">
+
+                <input class="search_bar" id="searchInput"
+                    type="text"
+                    placeholder="Digite algo..."
+                    class="input-lg flex-grow-1 bw-0 bg-indigo-lightest-10 white ph-indigo-lightest fs-s3 br-r-0">
+
+                <button id="searchButton" type="submit"
+                    class="button-lg bg-indigo white br-l-0">
+                    Buscar
+                </button>
+
+            </div>
+        </form>
+
+        <!-- RESULTADO -->
+        <div id="resultBox"
+            class="mt-10 p-5 bg-indigo-lightest-10 br-8 w-100pc md-w-50pc">
+
+            <p class="opacity-50">
+                O resultado aparecerá aqui.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- DRAWER -->
+    <div id="drawer"
+        class="fixed top-0 w-20pc min-h-100vh bg-indigo-lightest-10 p-5 ease-500"
+        style="right: -100%;">
+
+        <div class="flex justify-between items-center mb-8">
+
+            <h3>Menu</h3>
+
+            <button id="closeDrawer"
+                class="button bg-black white">
+                X
+            </button>
+
+        </div>
+
+        <div class="flex flex-column">
+
+            <a href="#" class="white no-underline my-3">
+                Home
+            </a>
+
+            <a href="#" class="white no-underline my-3">
+                Perfil
+            </a>
+
+            <a href="#" class="white no-underline my-3">
+                Configurações
+            </a>
+
+        </div>
+
     </div>
 
     <script>
-        // Pequeno script para buscar dados da nossa própria API
-        fetch('/api/alunos')
-            .then(response => response.json())
-            .then(dados => {
-                const lista = document.getElementById('lista-alunos');
-                dados.forEach(aluno => {
-                    let item = document.createElement('li');
-                    item.textContent = `ID: ${aluno.id} - Nome: ${aluno.nome}`;
-                    lista.appendChild(item);
-                });
-            });
+
+        const input = document.querySelector('#searchInput');
+        const button = document.querySelector('#searchButton');
+        const resultBox = document.querySelector('#resultBox');
+
+        const drawer = document.querySelector('#drawer');
+        const openDrawer = document.querySelector('#openDrawer');
+        const closeDrawer = document.querySelector('#closeDrawer');
+
+        // Pesquisa
+        button.addEventListener('click', () => {
+
+            const texto = input.value;
+
+            resultBox.innerHTML = `
+                <p class="white">
+                    Você pesquisou por:
+                    <strong>${texto}</strong>
+                </p>
+            `;
+
+        });
+
+        // Abrir drawer
+        openDrawer.addEventListener('click', () => {
+
+            drawer.style.right = '0';
+
+        });
+
+        // Fechar drawer
+        closeDrawer.addEventListener('click', () => {
+
+            drawer.style.right = '-100%';
+
+        });
+
+        const formulario = document.querySelector('form');
+
+        //dispara o restante das ações quando algo acontecer com o listener marcado
+        formulario.addEventListener('submit', async (event) => {
+
+        // impede a página de recarregar    
+        event.preventDefault();
+
+        // acessa o valor de quem foi marcado com o ID 'site-search'
+        const pesquisa = document.getElementById('searchInput').value;
+        // faz a requisição com o query ('q') de volta para a base pesquisar
+        const resposta = await fetch(`/perguntar?q=${pesquisa}`);
+        // pega a resposta e acessa o '.json' dela, já que usei o jsonify
+        const dados = await resposta.json();
+        // acessa o elemento dentro do documento com o ID 'resposta'
+        const divResposta = document.getElementById('resultBox');
+        // altera o conteúdo do elemento 'resposta' pelos dados do documento devolvido
+        divResposta.textContent = dados.pergunta;
+        });
+
     </script>
+
 </body>
+
 </html>

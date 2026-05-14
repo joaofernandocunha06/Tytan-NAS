@@ -1,5 +1,5 @@
-from flask import Flask, render_template, jsonify
-from data import *
+from flask import Flask, render_template, jsonify, request
+from run import perguntar
 
 app = Flask(__name__)
 
@@ -8,10 +8,12 @@ app = Flask(__name__)
 def home():
     return render_template('index.html')
 
-# ROTA 2: A API (Dados)
-@app.route('/api/alunos')
-def api_alunos():
-    return jsonify(alunos)
+@app.route('/perguntar')
+def consulta_ia():
+    pergunta = request.args.get('q')
+    return jsonify({
+        "pergunta": perguntar(pergunta)
+    })
 
 if __name__ == '__main__':
     app.run(debug=True)

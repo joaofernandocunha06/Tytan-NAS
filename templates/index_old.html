@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Home Page Flask</title>
+    <style>
+        
+        body { 
+            font-family: sans-serif; 
+            background: #f4f4f9; 
+            text-align: center;
+            /*padding em relação à tela total*/
+            padding: 10px;
+        }
+
+        .card { 
+            background: white; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+            display: inline-block;
+            padding: 20px; 
+            margin: 1vh;
+            border-radius: 10px;
+            height: 50vh; 
+            width: 50vw;
+        }
+
+        .search_bar{
+            background: white; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+            display: inline-block;
+            padding: 20px; 
+            margin: 1vh;
+            border-radius: 10px;
+            height: 10vh; 
+            width: 90vw;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="search_bar">
+        <form method="GET">
+            <label for="site-search"> pesquise </label>
+            
+            <input 
+            type="search" 
+            id="site-search" 
+            name="q" 
+            placeholder="Pesquisar...">
+
+            <button type="submit">pesquisar</button>
+        </form>
+    </div>
+
+    <div class="card" id="resposta">
+        <h1>Bem-vindo ao NAS!</h1>
+        <p>pergunte alguma coisa ao sistema</p>
+    </div>
+
+    <script>
+
+        //no documento inteiro, selecione o primeiro 'form'
+        const formulario = document.querySelector('form');
+
+        //dispara o restante das ações quando algo acontecer com o listener marcado
+        formulario.addEventListener('submit', async (event) => {
+
+        // impede a página de recarregar    
+        event.preventDefault();
+
+        // acessa o valor de quem foi marcado com o ID 'site-search'
+        const pesquisa = document.getElementById('site-search').value;
+        // faz a requisição com o query ('q') de volta para a base pesquisar
+        const resposta = await fetch(`/perguntar?q=${pesquisa}`);
+        // pega a resposta e acessa o '.json' dela, já que usei o jsonify
+        const dados = await resposta.json();
+        // acessa o elemento dentro do documento com o ID 'resposta'
+        const divResposta = document.getElementById('resposta');
+        // altera o conteúdo do elemento 'resposta' pelos dados do documento devolvido
+        divResposta.textContent = dados.pergunta;
+        });
+    </script>
+
+    <script>
+        /*<h1>Bem-vindo ao NAS!</h1>
+        <p>pergunte alguma coisa ao sistema</p>*/
+    </script>
+
+</body>
+</html>
