@@ -4,28 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini Interface</title>
+    <title>Tytan NAS</title>
 
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/shorthandcss@1.1.1/dist/shorthand.min.css" />
 
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css?family=Muli:200,300,400,500,600,700,800&display=swap" />
-</head>
-<style>
-    .search_bar{
-        width: 50vw;
-        padding: 2%;
-    }
 
-</style>
+    <style>
+
+        .search_bar {
+            width: 50vw;
+            padding: 2%;
+        }
+
+    </style>
+
+</head>
 
 <body class="bg-black muli white">
 
     <!-- NAVBAR -->
     <nav class="flex justify-between items-center p-5 bg-black">
 
-        <h2 class="indigo-lightest">Tytan NAS</h2>
+        <h2 class="indigo-lightest">
+            Tytan NAS
+        </h2>
 
         <button id="openDrawer"
             class="button bg-indigo-lightest-10 white">
@@ -41,25 +46,33 @@
             Pesquise algo
         </h1>
 
-        <!-- PESQUISA -->
+        <!-- FORM -->
         <form method="GET">
+
             <div class="flex w-100pc md-w-100pc">
 
-                <input class="search_bar" id="searchInput"
+                <input
+                    class="search_bar"
+                    id="searchInput"
                     type="text"
-                    placeholder="Digite algo..."
-                    class="input-lg flex-grow-1 bw-0 bg-indigo-lightest-10 white ph-indigo-lightest fs-s3 br-r-0">
+                    placeholder="Digite algo..." />
 
-                <button id="searchButton" type="submit"
+                <button
+                    id="searchButton"
+                    type="submit"
                     class="button-lg bg-indigo white br-l-0">
+
                     Buscar
+
                 </button>
 
             </div>
+
         </form>
 
         <!-- RESULTADO -->
-        <div id="resultBox"
+        <div
+            id="resultBox"
             class="mt-10 p-5 bg-indigo-lightest-10 br-8 w-100pc md-w-50pc">
 
             <p class="opacity-50">
@@ -71,7 +84,8 @@
     </section>
 
     <!-- DRAWER -->
-    <div id="drawer"
+    <div
+        id="drawer"
         class="fixed top-0 w-20pc min-h-100vh bg-indigo-lightest-10 p-5 ease-500"
         style="right: -100%;">
 
@@ -79,9 +93,12 @@
 
             <h3>Menu</h3>
 
-            <button id="closeDrawer"
+            <button
+                id="closeDrawer"
                 class="button bg-black white">
+
                 X
+
             </button>
 
         </div>
@@ -106,60 +123,356 @@
 
     <script>
 
-        const input = document.querySelector('#searchInput');
-        const button = document.querySelector('#searchButton');
-        const resultBox = document.querySelector('#resultBox');
-
         const drawer = document.querySelector('#drawer');
+
         const openDrawer = document.querySelector('#openDrawer');
+
         const closeDrawer = document.querySelector('#closeDrawer');
 
-        // Pesquisa
-        button.addEventListener('click', () => {
+        const formulario = document.querySelector('form');
 
-            const texto = input.value;
+        const resultBox = document.querySelector('#resultBox');
 
-            resultBox.innerHTML = `
-                <p class="white">
-                    Você pesquisou por:
-                    <strong>${texto}</strong>
-                </p>
-            `;
+        // DRAWER
 
-        });
-
-        // Abrir drawer
         openDrawer.addEventListener('click', () => {
 
             drawer.style.right = '0';
 
         });
 
-        // Fechar drawer
         closeDrawer.addEventListener('click', () => {
 
             drawer.style.right = '-100%';
 
         });
 
-        const formulario = document.querySelector('form');
+        // mostrar arquivos
+        function mostrarArquivos(arquivos) {
 
-        //dispara o restante das ações quando algo acontecer com o listener marcado
+            if (!arquivos || arquivos.length === 0) return;
+
+            const container = document.createElement('div');
+
+            container.className = `
+                flex
+                flex-column
+                mt-5
+                w-100pc
+                flex
+                h-auto
+            `;
+
+            arquivos.forEach((arquivo) => {
+
+                const card = document.createElement('div');
+
+                card.className = `
+                    bg-indigo-lightest-10
+                    p-4
+                    br-8
+                    mb-3
+                    flex
+                    h-auto
+                `;
+
+                card.innerHTML = `
+
+                    <div class="flex flex-column">
+
+                        <span class="fw-700 fs-s2">
+                            ${arquivo.nome}
+                        </span>
+
+                        <span class="opacity-70 mt-2">
+                            ${arquivo.extensao}
+                        </span>
+
+                        <span class="opacity-70">
+                            ${arquivo.tamanho} bytes
+                        </span>
+
+                        <span class="opacity-50 mt-2">
+                            ${arquivo.caminho}
+                        </span>
+
+                    </div>
+
+                `;
+
+                container.appendChild(card);
+
+            });
+
+            resultBox.innerHTML = "";
+            resultBox.appendChild(container);
+
+        }
+
+        // MOSTRAR INPUT DE UPLOAD
+
+        function mostrarCampoUpload() {
+
+            const uploadExistente =
+                document.querySelector('#uploadContainer');
+
+            if (uploadExistente) return;
+
+            // CONTAINER
+
+            const container = document.createElement('div');
+
+            container.id = 'uploadContainer';
+
+            container.className = `
+                flex
+                flex-column
+                md-flex-row
+                mt-5
+                w-100pc
+            `;
+
+            // INPUT
+
+            const input = document.createElement('input');
+
+            input.type = 'file';
+
+            input.id = 'uploadInput';
+
+            input.className = `
+                flex-grow-1
+                bw-0
+                bg-indigo-lightest-10
+                white
+                p-3
+                br-8
+                md-br-r-0
+                fs-s2
+                w-100pc
+            `;
+
+            // BOTÃO
+
+            const button = document.createElement('button');
+
+            button.type = 'button';
+
+            button.innerText = 'Enviar';
+
+            button.className = `
+                button
+                bg-indigo
+                white
+                mt-3
+                md-mt-0
+                md-ml-3
+                fs-s2
+                px-5
+                py-3
+                br-8
+            `;
+
+            button.addEventListener('click', async () => {
+
+                const arquivo = document.querySelector('#uploadInput').files[0];
+
+                if (!arquivo) {
+
+                    alert('Selecione um arquivo');
+
+                    return;
+
+                }
+
+                const formData = new FormData();
+
+                formData.append('arquivo', arquivo);
+
+                const resposta = await fetch('/upload', {
+
+                    method: 'POST',
+
+                    body: formData
+
+                });
+
+                const dados = await resposta.json();
+
+                resultBox.innerHTML = `
+                    <p class="white">
+                        ${dados.erro}
+                        ${dados.mensagem}
+                    </p>
+                `;
+
+            });
+
+            // APPEND
+
+            container.appendChild(input);
+
+            container.appendChild(button);
+
+            resultBox.appendChild(container);
+
+        }
+
+        // DISCOS
+        function mostrarDiscos(discos) {
+
+            const container = document.createElement('div');
+
+            container.className = `
+                flex
+                flex-column
+                mt-5
+                w-100pc
+            `;
+
+            discos.forEach((disco) => {
+
+                const button = document.createElement('button');
+
+                button.innerHTML = `
+
+                    <div class="flex flex-column items-start">
+
+                        <span class="fw-700 fs-s2">
+                            ${disco.nome}
+                        </span>
+
+                        <span class="fs-s1 opacity-70 mt-1">
+                            ${disco.path}
+                        </span>
+
+                        <span class="fs-s1 mt-2">
+                            ${disco.livre}
+                        </span>
+
+                        <span class="fs-s1 opacity-70">
+                            ${disco.total}
+                        </span>
+
+                    </div>
+
+                `;
+                
+                button.className = `
+                    button
+                    bg-indigo
+                    white
+                    mb-3
+                    p-5
+                    br-8
+                    w-100pc
+                    text-left
+                    flex
+                    h-auto
+                `;
+
+                button.addEventListener('click', async () => {
+
+                    const resposta = await fetch('/configurar_storage', {
+
+                        method: 'POST',
+
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+
+                        body: JSON.stringify({
+                            path: disco.path
+                        })
+
+                    });
+
+                    const dados = await resposta.json();
+
+                    resultBox.innerHTML = `
+                        <p class="white">
+                            ${dados.mensagem}
+                        </p>
+                    `;
+
+                });
+
+                container.appendChild(button);
+
+            });
+
+            resultBox.appendChild(container);
+
+        }
+        
+        // FORMULÁRIO
+
         formulario.addEventListener('submit', async (event) => {
 
-        // impede a página de recarregar    
-        event.preventDefault();
+            event.preventDefault();
 
-        // acessa o valor de quem foi marcado com o ID 'site-search'
-        const pesquisa = document.getElementById('searchInput').value;
-        // faz a requisição com o query ('q') de volta para a base pesquisar
-        const resposta = await fetch(`/perguntar?q=${pesquisa}`);
-        // pega a resposta e acessa o '.json' dela, já que usei o jsonify
-        const dados = await resposta.json();
-        // acessa o elemento dentro do documento com o ID 'resposta'
-        const divResposta = document.getElementById('resultBox');
-        // altera o conteúdo do elemento 'resposta' pelos dados do documento devolvido
-        divResposta.textContent = dados.pergunta;
+            const pesquisa =
+                document.querySelector('#searchInput').value;
+
+            const resposta =
+                await fetch(`/perguntar?q=${pesquisa}`);
+
+            const dados = await resposta.json();
+
+            resultBox.innerHTML = `
+                <p class="white">
+                    ${dados.mensagem}
+                </p>
+            `;
+
+            if (dados.acao === 'upload_arquivo') {
+
+                mostrarCampoUpload();
+
+            }
+
+            if (dados.acao === 'selecionar_disco') {
+
+                mostrarDiscos(dados.discos);
+
+            }
+
+            if (dados.acao === 'remover_disco') {
+
+                fetch("/remover_disco")
+                
+                .then((resposta) => {
+                
+                    return resposta.json()
+                
+                })
+                
+                .then((dados) => {
+                    
+                    resultBox.innerHTML = `
+                        <p class="white">
+                            ${dados.mensagem}
+                        </p>
+                    `;
+                    
+                })
+            }
+
+            if (dados.acao === 'listagem') {
+
+                resultBox.innerHTML = `
+                        <p class="white">
+                            ${dados.mensagem}
+                        </p>
+                    `;
+            }
+
+            if (dados.acao === 'mostrar_arquivo') {
+
+               mostrarArquivos(dados.arquivos);
+
+            }
+
         });
 
     </script>
